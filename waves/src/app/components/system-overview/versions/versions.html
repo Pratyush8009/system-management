@@ -1,0 +1,25 @@
+<div class="container">
+    <div class="title">
+        <h3>Available Versions</h3>
+    </div>
+
+    <div class="versions-container">
+        <nz-card *ngFor="let system of systems" class="version-card" nzHoverable>
+            <div class="card-header">
+                <span class="system-name">
+                    {{ system.name }}
+                </span>
+
+                <nz-tag nzColor="blue" class="version-tag">
+                    {{ system.version }}
+                </nz-tag>
+            </div>
+
+            <div class="description">
+                {{ system.description }}
+            </div>
+
+        </nz-card>
+
+    </div>
+</div>

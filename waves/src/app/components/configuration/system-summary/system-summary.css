@@ -1,0 +1,55 @@
+.system-card {
+    border-radius: 6px;
+    padding: 8px 16px;
+}
+
+.system-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .title {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .version-select {
+        width: 150px;
+    }
+}
+
+.title h3 {
+
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a1a;
+
+}
+
+.system-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 8px;
+}
+
+.left-info {
+    width: 70%;
+}
+
+.status-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+
+    .status-label {
+        font-weight: 500;
+    }
+}
+
+::ng-deep .ant-descriptions-item-label {
+    font-weight: 500;
+    color: #555;
+}

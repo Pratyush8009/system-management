@@ -1,0 +1,50 @@
+<nz-row [nzGutter]="24">
+
+    <!-- Template For Analysis -->
+    <nz-col [nzSpan]="12">
+        <nz-card class="config-card" nzBordered="false">
+            <div class="card-title">Template For analysis</div>
+
+            <div class="field-row">
+                <label>Analysis Template</label>
+
+                <nz-select [(ngModel)]="selectedTemplate" style="width: 220px" nzSize="default">
+                    <nz-option *ngFor="let t of analysisTemplates" [nzLabel]="t.label" [nzValue]="t.value">
+                    </nz-option>
+                </nz-select>
+            </div>
+
+            <a class="preview-link" (click)="previewTemplate()">
+                Preview Template
+            </a>
+
+        </nz-card>
+    </nz-col>
+
+    <!-- Storage -->
+    <nz-col [nzSpan]="12">
+        <nz-card class="config-card" nzBordered="false">
+            <div class="card-title">Storage</div>
+
+            <div class="field-row">
+                <label>Storage Allocation</label>
+
+                <nz-select [(ngModel)]="selectedStorage" style="width: 120px">
+                    <nz-option *ngFor="let s of storageOptions" [nzLabel]="s.label" [nzValue]="s.value">
+                    </nz-option>
+                </nz-select>
+            </div>
+
+            <div class="field-row">
+                <label>Cpu Allocation</label>
+
+                <nz-select [(ngModel)]="selectedCpu" style="width: 120px">
+                    <nz-option *ngFor="let c of cpuOptions" [nzLabel]="c.label" [nzValue]="c.value">
+                    </nz-option>
+                </nz-select>
+            </div>
+
+        </nz-card>
+    </nz-col>
+
+</nz-row>

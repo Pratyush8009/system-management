@@ -1,0 +1,68 @@
+<nz-card class="system-card" nzBordered="false">
+
+    <!-- Header -->
+    <div class="system-header">
+        <div class="title">
+            <h3>System Details</h3>
+        </div>
+
+        <div class="right-controls">
+            <!-- Debug: Show current version -->
+            <span class="debug-info" style="display: none;">Current: {{system.version}}</span>
+
+            <nz-select [ngModel]="system.version" (ngModelChange)="onVersionChange($event)"
+                placeholder="Select version">
+                <nz-option *ngFor="let v of versions" [nzLabel]="v.label" [nzValue]="v.value">
+                </nz-option>
+            </nz-select>
+        </div>
+    </div>
+
+    <nz-divider></nz-divider>
+
+    <!-- Body -->
+    <div class="system-body">
+
+        <div class="left-info">
+            <nz-descriptions [nzColumn]="1" nzSize="middle">
+
+                <nz-descriptions-item nzTitle="System Name">
+                    {{ system.name }}
+                </nz-descriptions-item>
+
+                <nz-descriptions-item nzTitle="System ID">
+                    {{ system.id }}
+                </nz-descriptions-item>
+
+                <nz-descriptions-item nzTitle="System Version">
+                    <span class="version-display">{{ system.version }}</span>
+                </nz-descriptions-item>
+
+                <nz-descriptions-item nzTitle="Block Count">
+                    {{ system.blockCount }}
+                </nz-descriptions-item>
+
+                <nz-descriptions-item nzTitle="Flow Count">
+                    {{ system.flowCount }}
+                </nz-descriptions-item>
+
+                <nz-descriptions-item nzTitle="Created At">
+                    {{ system.createdAt }}
+                </nz-descriptions-item>
+
+                <nz-descriptions-item nzTitle="Updated At">
+                    {{ system.updatedAt }}
+                </nz-descriptions-item>
+
+            </nz-descriptions>
+        </div>
+
+        <!-- Status Toggle -->
+        <div class="status-section">
+            <span class="status-label">Active</span>
+            <nz-switch [(ngModel)]="system.active" (ngModelChange)="onStatusChange($event)"></nz-switch>
+        </div>
+
+    </div>
+
+</nz-card>

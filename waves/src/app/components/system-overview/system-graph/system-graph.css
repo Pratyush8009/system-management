@@ -1,0 +1,148 @@
+.dashboard-container {
+    padding: 20px;
+    border-left: 1px solid #e6e4e4;
+}
+
+/* ================= TOP SECTION ================= */
+
+.top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Left column (Blocks + Flows) */
+.top-left {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 5px;
+}
+
+/* Right column (Upload + Alerts) */
+.top-right {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* ================= BOTTOM SECTION ================= */
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* ================= CARD STYLES ================= */
+
+.small-card,
+.upload-card,
+.alert-card,
+.storage-card {
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.small-card:hover,
+.upload-card:hover,
+.alert-card:hover,
+.storage-card:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Heights */
+.small-card {
+    height: 130px;
+}
+
+.upload-card {
+    height: 130px;
+}
+
+.alert-card {
+    height: 130px;
+}
+
+.storage-card {
+    min-height: 240px;
+}
+
+/* ================= TEXT STYLES ================= */
+
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2f3b52;
+    margin-bottom: 2px;
+}
+
+.upload-number {
+    font-size: 30px;
+    font-weight: 700;
+    color: #52c41a;
+    margin-bottom: 2px;
+}
+
+/* ================= ALERTS ================= */
+
+.alert-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff4d4f;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.alert-item {
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* ================= EXPENSE ================= */
+
+.expense-label {
+    font-size: 12px;
+    color: #8c8c8c;
+}
+
+.expense-value {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 4px 0;
+}
+
+.expense-value.danger {
+    color: #ff4d4f;
+}
+
+.expense-value.success {
+    color: #13c2c2;
+}
+
+.usage-text {
+    font-size: 12px;
+    color: #8c8c8c;
+    margin-bottom: 14px;
+}
+
+/* Circle center alignment */
+.circle-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}

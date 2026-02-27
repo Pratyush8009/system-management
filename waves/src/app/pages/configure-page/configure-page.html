@@ -1,0 +1,137 @@
+<div class="page-container">
+
+    <!-- ====================LEFT PANEL==================== -->
+    <div class="left-panel">
+        <div class="title">
+            <h3>Block Editor</h3>
+        </div>
+
+        <!-- system node saction -->
+        <div class="nodes">
+            <nz-divider nzText="System" />
+            <div *ngFor="let node of systemNodes" [ngClass]="{
+    'library-node': true,
+    'input-node': node.type === 'input',
+    'output-node': node.type === 'output'
+  }" draggable="true" (dragstart)="onDragStart($event, node)">
+                <span *ngIf="node.type === 'input'" class="endpoint right"></span>
+                <span *ngIf="node.type === 'output'" class="endpoint left"></span>
+                {{ node.name }}
+            </div>
+
+            <!-- custom block node saction -->
+            <nz-divider nzText="Custom Block" />
+            <div class="nodes">
+                <div class="library-node block-node" *ngFor="let node of blockNodes" draggable="true"
+                    (dragstart)="onDragStart($event, node)">
+                    <span class="endpoint left"></span>
+                    <span class="endpoint right"></span>
+                    {{ node.name }}
+                </div>
+            </div>
+
+            <nz-divider nzText="Block Palet" />
+            <div class="nodes">
+                <div class="library-node block-node" *ngFor="let node of blockPalet" draggable="true"
+                    (dragstart)="onDragStart($event, node)">
+                    <span class="endpoint left"></span>
+                    <span class="endpoint right"></span>
+                    {{ node.name }}
+                </div>
+            </div>
+            <nz-divider nzText="Saved Blocks" />
+            <div class="nodes">
+                <div class="library-node block-node" *ngFor="let node of savedBlocks" draggable="true"
+                    (dragstart)="onDragStart($event, node)">
+                    <span class="endpoint left"></span>
+                    <span class="endpoint right"></span>
+                    {{ node.name }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <!-- ========================CENTER PANEL========================== -->
+    <nz-splitter nzLayout="vertical" class="main-splitter">
+        <nz-splitter-panel nzMin="20%" [nzCollapsible]="true">
+
+            <div class="center-panel" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
+
+                <div class="top-bar">
+                    <nz-breadcrumb>
+                        <nz-breadcrumb-item>System</nz-breadcrumb-item>
+                        <nz-breadcrumb-item>{{systemId}}</nz-breadcrumb-item>
+
+                    </nz-breadcrumb>
+
+
+
+                    <div class="controlles">
+                        <nz-icon nzType="loading" nzTheme="outline" /> saving..
+                        <!-- <button nz-button nzType="primary" (click)="saveCurrentFlow()">Save</button> -->
+
+                        <div class="icons">
+                            <div class="screen-mode" (click)="toggleFullscreen()" nz-tooltip nzTooltipTitle="Maximize">
+                                <nz-icon *ngIf="!isFullscreen" nzType="fullscreen" nzTheme="outline" />
+                                <nz-icon *ngIf="isFullscreen" nzType="fullscreen-exit" nzTheme="outline" />
+
+                            </div>
+                            <div class="screen-mode" nz-tooltip nzTooltipTitle="Go to Flow Editor">
+                                <nz-icon nzType="partition" nzTheme="outline" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div #container class="canvas">
+                    <div *ngFor="let node of flowNodes" [id]="node.id" [ngClass]="{
+     'input-instance-node': node.type === 'input',
+     'output-instance-node': node.type === 'output',
+     'block-instance-node': node.type === 'block'
+  }" [style.left.px]="node.position.x" [style.top.px]="node.position.y" (dblclick)="open(node)"
+                        (contextmenu)="openContextMenu($event, node)">
+                        {{ node.name }}
+                    </div>
+                </div>
+            </div>
+        </nz-splitter-panel>
+        <nz-splitter-panel [nzCollapsible]="true" *ngIf="is_log">
+            <div class="logs-panel">
+                <app-logs [logs]="logs"></app-logs>
+            </div>
+        </nz-splitter-panel>
+    </nz-splitter>
+
+    <!-- CUSTOM RIGHT CLICK MENU -->
+    <div class="context-menu" *ngIf="isContextMenuVisible" [style.top.px]="contextMenuPosition.y"
+        [style.left.px]="contextMenuPosition.x">
+        <div class="menu-item" (click)="renameNode()">Rename</div>
+        <div class="menu-item" (click)="viewDetails()">View Details</div>
+        <div class="menu-item" (click)="duplicateNode()">Duplicate</div>
+        <div class="menu-item" (click)="createFlow()">Create Flow</div>
+        <div class="menu-item" (click)="saveBlock()">Save Block</div>
+        <div class="menu-item delete" (click)="deleteNode()">Delete</div>
+    </div>
+
+
+
+    <!-- ========================RIGHT PANEL========================== -->
+    <div class="right-panel">
+        <app-block-config-pannel [selectedNode]="selectedNode">
+        </app-block-config-pannel>
+    </div>
+
+
+
+
+</div>
+
+
+
+<p>{{showFlow}}</p>

@@ -1,0 +1,201 @@
+<div class="container">
+    <div class="unitInfo" *ngIf="unitId">
+        <!-- UNIT DETAILS CARD -->
+        <nz-card class="unit-card" [nzTitle]="cardTitle" [nzExtra]="editButton" [nzLoading]="isLoading">
+            <ng-template #cardTitle>
+                <span class="card-title">
+                    <span nz-icon nzType="profile" nzTheme="outline"></span>
+                    Unit Details
+                </span>
+            </ng-template>
+
+            <ng-template #editButton>
+                <button nz-button nzType="primary" (click)="enableEdit()" class="edit-btn" [disabled]="isLoading">
+                    <span nz-icon nzType="edit" nzTheme="outline"></span>
+                    Edit
+                </button>
+            </ng-template>
+
+            <!-- VIEW MODE -->
+            <div class="unit-view">
+                <div class="info-row">
+                    <span class="label">Unit ID:</span>
+                    <span class="value">{{ unit._id || 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Name:</span>
+                    <span class="value">{{ unit.name || 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Description:</span>
+                    <span class="value">{{ unit.description || 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Total Systems:</span>
+                    <span class="value">{{ unit.system_count || 0 }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Created:</span>
+                    <span class="value">{{ unit.createdAt ? (unit.createdAt | date:'medium') : 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Last Updated:</span>
+                    <span class="value">{{ unit.updatedAt ? (unit.updatedAt | date:'medium') : 'N/A' }}</span>
+                </div>
+            </div>
+        </nz-card>
+
+        <!-- SYSTEMS SECTION WITH SEARCH -->
+        <div class="systems-header">
+            <div class="header-left">
+                <h2 class="section-title">
+                    <span nz-icon nzType="database" nzTheme="outline"></span>
+                    Systems
+                </h2>
+                <span class="system-count-badge">{{ filteredSystemData.length }}</span>
+                <span class="total-count" *ngIf="filteredSystemData.length !== systemData.length">
+                    (of {{ systemData.length }})
+                </span>
+            </div>
+
+            <div class="header-right">
+                <!-- Search Input -->
+                <div class="search-container">
+                    <span nz-icon nzType="search" nzTheme="outline" class="search-icon"></span>
+                    <input nz-input placeholder="Search systems by name or description..." [(ngModel)]="searchTerm"
+                        (ngModelChange)="filterSystems()" class="search-input" [disabled]="isLoadingSystems" />
+                    <button *ngIf="searchTerm" nz-button nzType="text" class="clear-search" (click)="clearSearch()">
+                        <span nz-icon nzType="close" nzTheme="outline"></span>
+                    </button>
+                </div>
+
+                <button nz-button nzType="primary" (click)="showAddModal()" class="add-btn"
+                    [disabled]="isLoading || isLoadingSystems">
+                    <span nz-icon nzType="plus" nzTheme="outline"></span>
+                    Add System
+                </button>
+            </div>
+        </div>
+
+        <!-- SYSTEMS GRID - 3 CARDS PER ROW -->
+        <div class="systems-grid">
+            <!-- Search Info -->
+
+
+            <!-- Loading State -->
+            <div *ngIf="isLoadingSystems" class="loading-state">
+                <nz-spin nzSimple></nz-spin>
+                <p>Loading systems...</p>
+            </div>
+
+            <!-- Systems Grid -->
+            <div class="grid-row" *ngIf="!isLoadingSystems && filteredSystemData.length > 0">
+                <div class="grid-card" *ngFor="let system of filteredSystemData">
+                    <nz-card class="system-card">
+                        <div class="system-content">
+                            <div class="system-header">
+                                <h3 class="system-name">{{ system.name }}</h3>
+                                <nz-tag [nzColor]="getTagColor(system.status)">
+                                    {{ system.status }}
+                                </nz-tag>
+                            </div>
+
+                            <p class="system-description">{{ system.description }}</p>
+
+                            <div class="system-footer">
+                                <div class="system-id">
+                                    <span nz-icon nzType="merge" nzTheme="outline"></span>
+                                    {{ system.subsystemCount }}
+                                </div>
+                                <div class="system-date">
+                                    <span nz-icon nzType="calendar" nzTheme="outline"></span>
+                                    {{ system.createdAt | date:'mediumDate' }}
+                                </div>
+                            </div>
+                            <div class="view-system">
+                                <button nz-button nzType="primary" nzBlock (click)="goToSystem(system.id)">View
+                                    System</button>
+                            </div>
+                        </div>
+                    </nz-card>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div *ngIf="!isLoadingSystems && systemData.length === 0" class="empty-state">
+                <span nz-icon nzType="inbox" nzTheme="outline"></span>
+                <p>No systems found</p>
+            </div>
+        </div>
+    </div>
+    <div class="empty" *ngIf="!unitId">
+        <nz-empty nzNotFoundImage="https://gw.alipayobjects.com/zos/antfincdn/ZHrcdLPrvN/empty.svg"
+            [nzNotFoundContent]="contentTpl">
+            <ng-template #contentTpl>
+                <span>
+                    No Unit selected, please select a unit to get more details about the unit.
+                </span>
+            </ng-template>
+        </nz-empty>
+    </div>
+</div>
+
+<!-- ADD SYSTEM MODAL -->
+<nz-modal [(nzVisible)]="isModalVisible" [nzContent]="modalContent" [nzTitle]="'Add New System'"
+    (nzOnCancel)="handleCancel()" [nzFooter]="modalFooter" [nzWidth]="500" [nzClosable]="!isLoadingSystems">
+
+    <ng-template #modalContent>
+        <form nz-form class="modal-form">
+            <div class="form-field">
+                <label>System Name <span class="required">*</span></label>
+                <input nz-input [(ngModel)]="newSystem.name" name="systemName" placeholder="Enter system name"
+                    [disabled]="isLoadingSystems" />
+            </div>
+
+            <div class="form-field">
+                <label>Description <span class="required">*</span></label>
+                <textarea nz-input rows="4" [(ngModel)]="newSystem.description" name="systemDescription"
+                    placeholder="Enter system description" [disabled]="isLoadingSystems"></textarea>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="handleCancel()" [disabled]="isLoadingSystems">Cancel</button>
+        <button nz-button nzType="primary" (click)="addSystem()"
+            [disabled]="!newSystem.name || !newSystem.description || isLoadingSystems">
+            <span *ngIf="isLoadingSystems" nz-icon nzType="loading" nzTheme="outline"></span>
+            {{ isLoadingSystems ? 'Creating...' : 'Add System' }}
+        </button>
+    </ng-template>
+</nz-modal>
+
+<!-- EDIT UNIT MODAL -->
+<nz-modal [(nzVisible)]="isEditModalVisible" [nzContent]="editModalContent" [nzTitle]="'Edit Unit'"
+    (nzOnCancel)="cancelEdit()" [nzFooter]="editModalFooter" [nzWidth]="500" [nzClosable]="!isLoading">
+
+    <ng-template #editModalContent>
+        <form nz-form class="modal-form">
+            <div class="form-field">
+                <label>Unit Name <span class="required">*</span></label>
+                <input nz-input [(ngModel)]="editableUnit.name" name="editName" placeholder="Enter unit name"
+                    [disabled]="isLoading" />
+            </div>
+
+            <div class="form-field">
+                <label>Description <span class="required">*</span></label>
+                <textarea nz-input rows="4" [(ngModel)]="editableUnit.description" name="editDescription"
+                    placeholder="Enter unit description" [disabled]="isLoading"></textarea>
+            </div>
+        </form>
+    </ng-template>
+
+    <ng-template #editModalFooter>
+        <button nz-button nzType="default" (click)="cancelEdit()" [disabled]="isLoading">Cancel</button>
+        <button nz-button nzType="primary" (click)="saveChanges()"
+            [disabled]="!editableUnit.name || !editableUnit.description || isLoading">
+            <span *ngIf="isLoading" nz-icon nzType="loading" nzTheme="outline"></span>
+            {{ isLoading ? 'Saving...' : 'Save Changes' }}
+        </button>
+    </ng-template>
+</nz-modal>

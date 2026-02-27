@@ -1,0 +1,59 @@
+.container{
+    padding: 10px;
+}
+
+.title h3 {
+    font-weight: 600;
+    font-size: 23px;
+    margin-left: 5px;
+}
+
+.versions-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 10px;
+}
+
+/* Card Styling */
+.version-card {
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    min-height: 150px;
+}
+
+.version-card:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.system-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2f3b52;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Version Tag */
+.version-tag {
+    font-weight: 500;
+    border-radius: 20px;
+    padding: 2px 12px;
+}
+
+/* Description */
+.description {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
